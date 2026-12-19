@@ -4,6 +4,8 @@
 
 <br />
 
+<img src="./wrapped-2026.svg" alt="Cruazz 2026 in review" width="100%" />
+
 ### Selected projects
 
 | | Project | Notes | Stack |
