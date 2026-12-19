@@ -1,0 +1,33 @@
+name: Update Wrapped 2026
+
+on:
+  schedule:
+    - cron: "0 1 * * *" # otomatis update setiap hari jam 08.00 WIB
+  workflow_dispatch:    # bisa dijalankan manual kapan saja
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate wrapped-2026.svg
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USERNAME: Cruazz
+          WRAPPED_YEAR: "2026"
+        run: python3 scripts/generate_wrapped.py
+
+      - name: Commit updated SVG
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add wrapped-2026.svg
+          git diff --staged --quiet || (git commit -m "Update wrapped-2026.svg" && git push)
